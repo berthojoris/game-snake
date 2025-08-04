@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo Snake Arcade</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0b0f19">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="stars-background"></div>
+            <header class="main-header">
+                <h1 class="title glitch" data-text="NEO SNAKE">NEO SNAKE</h1>
+                <p class="subtitle">Arcade • Smooth • Intuitive</p>
+            </header>
+
+            <section class="panel">
+                <div class="panel-body">
+                    <div class="settings">
+                        <div class="setting">
+                            <label for="difficulty">Difficulty</label>
+                            <select id="difficulty">
+                                <option value="easy">Easy</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="hard">Hard</option>
+                                <option value="extreme">Extreme</option>
+                            </select>
+                        </div>
+                        <div class="setting">
+                            <label for="wrap">Wall Mode</label>
+                            <select id="wrap">
+                                <option value="solid" selected>Solid Walls</option>
+                                <option value="wrap">Wrap Around</option>
+                            </select>
+                        </div>
+                        <div class="setting">
+                            <label for="gridSize">Grid Size</label>
+                            <select id="gridSize">
+                                <option value="20">Small</option>
+                                <option value="16" selected>Medium</option>
+                                <option value="12">Large</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="hud-inline">
+                        <div class="hud-card">
+                            <div class="label">High Score</div>
+                            <div class="value" id="high-score">0</div>
+                        </div>
+                        <div class="hud-card">
+                            <div class="label">Best Length</div>
+                            <div class="value" id="best-length">0</div>
+                        </div>
+                    </div>
+
+                    <div class="cta-row">
+                        <button id="play-btn" class="primary">Play Snake</button>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="help">
+                <p>Controls: Arrow Keys / WASD to move • P to Pause • R to Restart</p>
+            </footer>
+        </div>
+
+        <!-- Snake Game Screen -->
+        <div id="snake-game" class="screen">
+            <div class="game-header">
+                <button class="back-btn" id="back-btn">← Menu</button>
+                <h2>Neo Snake</h2>
+                <div class="score">Score: <span id="snake-score">0</span></div>
+                <div class="score">Length: <span id="snake-length">1</span></div>
+                <button id="pause-btn" class="ghost">Pause</button>
+                <button id="restart-btn" class="ghost">Restart</button>
+            </div>
+
+            <div class="game-surface">
+                <canvas id="snake-canvas" width="640" height="640" aria-label="Snake game area" role="img"></canvas>
+
+                <div id="overlay" class="overlay hidden">
+                    <div class="overlay-card">
+                        <h3 id="overlay-title">Paused</h3>
+                        <p id="overlay-subtitle">Press P to resume</p>
+                        <div class="overlay-actions">
+                            <button id="resume-btn" class="primary small">Resume</button>
+                            <button id="overlay-restart-btn" class="ghost small">Restart</button>
+                            <button id="overlay-menu-btn" class="ghost small">Menu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls removed to allow full-screen canvas without bottom guide -->
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Only main.js should be the entry module; it imports other modules -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
